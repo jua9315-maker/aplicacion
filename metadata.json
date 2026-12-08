@@ -1,5 +1,0 @@
-{
-  "name": "vitRemote",
-  "description": "View and control your Android device from any web browser on your local network with low-latency video streaming, real-time touch, keyboard input, and hardware controls.",
-  "requestFramePermissions": []
-}

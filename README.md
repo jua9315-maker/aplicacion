@@ -1,30 +1,21 @@
-# vitRemote
+# CONTROL TOTAL
 
-View and control your Android device (or the built-in interactive virtual device host) from any web browser with low-latency video streaming, real-time touch, keyboard input, and hardware controls.
+**By Jcar93** — **View and control your Android phone from any web browser on your local network — with low-latency H.264 video and real-time touch.**
+
+No root · No ADB · No desktop app · No cloud
 
 ## Features
 
-- **Remote Viewer (`src/components/RemoteViewer.tsx`)**:
-  - 6-digit PIN authentication modal over WebSocket (`/ws?k=<PIN>`)
-  - Live stream decoder supporting WebCodecs (`VideoDecoder`), MediaSource Extensions (fMP4 muxer), and adaptive JPEG frames
-  - Real-time touch & pointer injection (`d/m/u`, tap, long-press, swipe, mouse-wheel scroll, right-click = Back)
-  - Computer keyboard & clipboard paste forwarding (`Esc`, `Backspace`, `Enter`, text, `Ctrl+V`)
-  - Hardware keys: Power (tap to lock/wake, hold 600 ms for power menu), Volume ± (hold to repeat), Back / Home / Recents, Screenshot download
-  - Quality selector (`Auto` / `Low` / `Medium` / `High`) and live device telemetry (Battery, RAM, Storage, Volume, IP, Uptime, Stream stats)
-- **Host Console (`src/components/HostConsole.tsx`)**:
-  - Live host status, LAN URL copy, 6-digit PIN display, and `New PIN` rotation
-  - Permission toggles (`Accessibility`, `Screen capture`, `Screen lock`, `Unrestricted battery`)
-  - Web server toggle and configurable port (`1024–65535`)
-  - Live host hardware and OS telemetry
-- **Express + WebSocket Server (`server.ts`, `server/`)**:
-  - Implements the vitRemote WebSocket protocol (`/ws?k=<PIN>`) and Host REST API (`/api/host`)
-  - Built-in interactive virtual device engine (`server/virtualPhone.ts` + `server/frameRenderer.ts`) for immediate end-to-end testing in the browser
+- **Live screen**: H.264 hardware-encoded video (`MediaProjection` + `MediaCodec`), up to 60 fps, adaptive quality (Auto / Low / Medium / High), plus Accessibility screenshot JPEG fallback.
+- **Real-time touch**: Continued stroke gestures (`AccessibilityService`), tap, long-press, swipe, mouse-wheel scroll, right-click = Back.
+- **Keyboard**: Type straight into the focused field on the phone; Backspace, Enter, paste.
+- **Hardware keys**: Power (tap = screen off / wake, hold = power menu), volume ± (hold to repeat), Back / Home / Recents.
+- **Screenshot**: Full-resolution capture (Android 11+) or current video frame.
+- **Device info**: Model, Android version, battery, RAM, storage, volume, IP, uptime, stream statistics.
+- **Secure by default**: 6-digit PIN, LAN only, optional self-signed HTTPS (`Tls.kt`) for WebCodecs low-latency mode.
 
-## Development
+## Building from source
 
 ```bash
-npm install
-npm run dev
+./gradlew assembleDebug
 ```
-
-The server listens on `http://0.0.0.0:3000`.
