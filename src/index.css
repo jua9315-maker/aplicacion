@@ -1,0 +1,63 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --primary: #3d5afe;
+  --on-primary: #ffffff;
+  --pc: #dfe0ff;
+  --on-pc: #00105c;
+  --bg: #fbf8ff;
+  --s1: #f3f1fb;
+  --s2: #e9e7f3;
+  --on: #1b1b21;
+  --var: #46464f;
+  --outline: #c6c5d0;
+  --error: #ba1a1a;
+  --ok: #1e8e3e;
+}
+
+.dark {
+  --primary: #b9c3ff;
+  --on-primary: #11277f;
+  --pc: #2c3e96;
+  --on-pc: #dfe0ff;
+  --bg: #121318;
+  --s1: #1b1b21;
+  --s2: #292a2f;
+  --on: #e4e1e9;
+  --var: #c6c5d0;
+  --outline: #46464f;
+  --error: #ffb4ab;
+  --ok: #7dd99a;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--on);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-mono-tabular {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.power-ring {
+  background: conic-gradient(var(--primary) var(--p, 0%), transparent 0);
+  -webkit-mask: radial-gradient(circle, transparent 21px, #000 22px);
+  mask: radial-gradient(circle, transparent 21px, #000 22px);
+}
