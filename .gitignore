@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+.build-outputs/
+app/build/
+build/
+local.properties
+*.keystore
+*.keystore.base64
+.DS_Store
