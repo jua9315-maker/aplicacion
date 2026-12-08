@@ -3,7 +3,13 @@ name: Build CONTROL TOTAL APK
 on:
   push:
     branches: [ main, master ]
+    tags: [ '*' ]
+  release:
+    types: [ published ]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -27,13 +33,37 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
+      - name: Build Release & Debug APKs
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease assembleDebug
+          cp app/build/outputs/apk/release/app-release.apk CONTROL-TOTAL.apk
+          cp app/build/outputs/apk/debug/app-debug.apk CONTROL-TOTAL-debug.apk
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: CONTROL-TOTAL-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: |
+            CONTROL-TOTAL.apk
+            CONTROL-TOTAL-debug.apk
+
+      - name: Attach APK to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "release" ]; then
+            TAG="${{ github.event.release.tag_name }}"
+          elif [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          else
+            TAG="CONTROL-TOTAL-latest"
+          fi
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" CONTROL-TOTAL.apk --clobber
+          else
+            gh release create "$TAG" CONTROL-TOTAL.apk \
+              --title "CONTROL TOTAL (Jcar93)" \
+              --notes "APK de CONTROL TOTAL firmado por Jcar93."
+          fi
